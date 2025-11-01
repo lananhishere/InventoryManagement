@@ -1,0 +1,202 @@
+@model IMS.WebApp.Models.CreateProductViewModel
+@{
+    ViewData["Title"] = "Chỉnh sửa Sản phẩm";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2><i class="fas fa-edit me-2"></i>Chỉnh sửa Sản phẩm</h2>
+    <a asp-action="Index" class="btn btn-secondary">
+        <i class="fas fa-arrow-left me-1"></i>Quay lại
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="ProductName" class="form-label">Tên sản phẩm *</label>
+                        <input asp-for="ProductName" class="form-control" />
+                        <span asp-validation-for="ProductName" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="Quantity" class="form-label">Số lượng *</label>
+                        <input asp-for="Quantity" class="form-control" type="number" min="0" />
+                        <span asp-validation-for="Quantity" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label asp-for="Price" class="form-label">Giá *</label>
+                        <input asp-for="Price" class="form-control" type="number" step="0.01" min="0" />
+                        <span asp-validation-for="Price" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <div class="form-check mt-4">
+                            <input asp-for="IsActive" class="form-check-input" type="checkbox" />
+                            <label asp-for="IsActive" class="form-check-label">
+                                Sản phẩm hoạt động
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phần chọn thành phần -->
+            <div class="mb-4">
+                <h5><i class="fas fa-cogs me-2"></i>Thành phần cần thiết</h5>
+                <p class="text-muted">Chọn các thành phần cần thiết để tạo ra sản phẩm này</p>
+                
+                <div class="row">
+                    @for (int i = 0; i < Model.SelectedInventories.Count; i++)
+                    {
+                        <div class="col-md-6 col-lg-4 mb-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="form-check">
+                                        <input asp-for="SelectedInventories[i].IsSelected" class="form-check-input inventory-checkbox" 
+                                               data-inventory-id="@Model.SelectedInventories[i].InventoryId" />
+                                        <label asp-for="SelectedInventories[i].IsSelected" class="form-check-label fw-bold">
+                                            @Model.SelectedInventories[i].InventoryName
+                                        </label>
+                                    </div>
+                                    <div class="mt-2">
+                                        <small class="text-muted">Giá: $@Model.SelectedInventories[i].InventoryPrice.ToString("N0")</small>
+                                    </div>
+                                    <div class="mt-2 inventory-quantity" style="@(Model.SelectedInventories[i].IsSelected ? "display: block;" : "display: none;")">
+                                        <label asp-for="SelectedInventories[i].RequiredQuantity" class="form-label small">Số lượng cần:</label>
+                                        @if (Model.SelectedInventories[i].IsSelected)
+                                        {
+                                            <input asp-for="SelectedInventories[i].RequiredQuantity" class="form-control form-control-sm inventory-quantity-input" 
+                                                   type="number" min="1" value="@Model.SelectedInventories[i].RequiredQuantity" />
+                                        }
+                                        else
+                                        {
+                                            <input asp-for="SelectedInventories[i].RequiredQuantity" class="form-control form-control-sm inventory-quantity-input" 
+                                                   type="number" min="1" value="@Model.SelectedInventories[i].RequiredQuantity" disabled />
+                                        }
+                                        <input asp-for="SelectedInventories[i].InventoryId" type="hidden" />
+                                        <input asp-for="SelectedInventories[i].InventoryName" type="hidden" />
+                                        <input asp-for="SelectedInventories[i].InventoryPrice" type="hidden" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+            
+            <!-- Hiển thị tổng giá trị vật liệu -->
+            <div class="form-group">
+                <div class="alert alert-info">
+                    <strong>Tổng giá trị vật liệu: $<span id="totalInventoryCost">0</span></strong>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save me-1"></i>Lưu
+                </button>
+                <a asp-action="Index" class="btn btn-secondary ms-2">Hủy</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        $(document).ready(function() {
+            // Xử lý khi checkbox thành phần được thay đổi
+            $('.inventory-checkbox').change(function() {
+                var quantityDiv = $(this).closest('.card-body').find('.inventory-quantity');
+                var quantityInput = quantityDiv.find('.inventory-quantity-input');
+                
+                if ($(this).is(':checked')) {
+                    quantityDiv.show();
+                    quantityInput.prop('disabled', false);
+                    // Đảm bảo có giá trị hợp lệ
+                    if (quantityInput.val() < 1) {
+                        quantityInput.val(1);
+                    }
+                } else {
+                    quantityDiv.hide();
+                    quantityInput.prop('disabled', true);
+                    // Reset quantity về 1 khi bỏ chọn và clear validation
+                    quantityInput.val(1);
+                    quantityInput.removeClass('is-invalid');
+                    quantityInput.siblings('.invalid-feedback').remove();
+                }
+            });
+            
+            // Tính tổng chi phí thành phần
+            function calculateTotalCost() {
+                var totalCost = 0;
+                $('.inventory-checkbox:checked').each(function() {
+                    var quantity = parseInt($(this).closest('.card-body').find('input[type="number"]').val()) || 0;
+                    var price = parseFloat($(this).closest('.card-body').find('small').text().replace(/[^\d]/g, '')) || 0;
+                    totalCost += quantity * price;
+                });
+                
+                // Hiển thị tổng chi phí trong UI
+                $('#totalInventoryCost').text('$' + totalCost.toLocaleString('en-US'));
+                
+                // Kiểm tra validation
+                var productPrice = parseFloat($('#Price').val()) || 0;
+                if (totalCost > 0 && productPrice < totalCost) {
+                    $('#totalInventoryCost').parent().removeClass('alert-info').addClass('alert-warning');
+                } else {
+                    $('#totalInventoryCost').parent().removeClass('alert-warning').addClass('alert-info');
+                }
+            }
+            
+            // Tính lại tổng chi phí khi thay đổi số lượng
+            $('input[type="number"]').on('input', calculateTotalCost);
+            $('.inventory-checkbox').change(calculateTotalCost);
+            
+            // Tính lại khi thay đổi giá sản phẩm
+            $('#Price').on('input', calculateTotalCost);
+            
+            // Tính tổng chi phí ban đầu
+            calculateTotalCost();
+            
+            // Custom validation cho form
+            $('form').on('submit', function(e) {
+                var isValid = true;
+                
+                // Clear previous validation
+                $('.inventory-quantity-input').removeClass('is-invalid');
+                $('.invalid-feedback').remove();
+                
+                // Validate only checked items (enabled inputs)
+                $('.inventory-checkbox:checked').each(function() {
+                    var quantityInput = $(this).closest('.card-body').find('.inventory-quantity-input');
+                    var quantity = parseInt(quantityInput.val()) || 0;
+                    
+                    if (quantity < 1) {
+                        quantityInput.addClass('is-invalid');
+                        quantityInput.after('<div class="invalid-feedback">Số lượng phải lớn hơn 0</div>');
+                        isValid = false;
+                    }
+                });
+                
+                if (!isValid) {
+                    e.preventDefault();
+                    // Scroll to first invalid field
+                    $('.is-invalid').first().focus();
+                }
+            });
+        });
+    </script>
+}

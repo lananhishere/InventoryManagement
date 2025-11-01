@@ -1,0 +1,64 @@
+@{
+    ViewData["Title"] = "Tính giá thành";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2><i class="fas fa-calculator me-2"></i>Tính giá thành sản phẩm</h2>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-layer-group" style="font-size: 3rem; color: #007bff;"></i>
+                <h5 class="card-title mt-3">Quản lý Lớp giá vốn</h5>
+                <p class="card-text">Quản lý các lớp giá vốn của nguyên vật liệu</p>
+                <a asp-action="InventoryCostLayers" class="btn btn-primary">Quản lý</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-calculator" style="font-size: 3rem; color: #28a745;"></i>
+                <h5 class="card-title mt-3">Tính giá sản phẩm</h5>
+                <p class="card-text">Tính giá thành sản phẩm theo FIFO hoặc Bình quân gia quyền</p>
+                <a asp-action="CalculateProductCost" class="btn btn-success">Tính giá</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-chart-pie" style="font-size: 3rem; color: #ffc107;"></i>
+                <h5 class="card-title mt-3">Báo cáo giá thành</h5>
+                <p class="card-text">Xem báo cáo giá thành sản phẩm</p>
+                <a asp-action="ProductCostReport" class="btn btn-warning">Xem báo cáo</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Phương pháp tính giá thành</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6><i class="fas fa-sort-amount-up me-2"></i>FIFO (First In, First Out)</h6>
+                        <p class="text-muted">Nguyên vật liệu nhập trước sẽ được sử dụng trước. Phù hợp với các sản phẩm có hạn sử dụng.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6><i class="fas fa-balance-scale me-2"></i>Bình quân gia quyền</h6>
+                        <p class="text-muted">Tính giá thành dựa trên giá bình quân của tất cả nguyên vật liệu có sẵn.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,105 @@
+@model IEnumerable<ProductTransaction>
+@{
+    ViewData["Title"] = "Lịch sử Giao dịch Sản phẩm";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2><i class="fas fa-chart-bar me-2"></i>Lịch sử Giao dịch Sản phẩm</h2>
+    <a asp-action="Index" class="btn btn-secondary">
+        <i class="fas fa-arrow-left me-1"></i>Quay lại
+    </a>
+</div>
+
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="fas fa-exclamation-circle me-2"></i>@TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="card">
+    <div class="card-body">
+        <form method="get" class="mb-3">
+            <div class="row">
+                <div class="col-md-3">
+                    <input name="productName" class="form-control" placeholder="Tên sản phẩm..." value="@ViewBag.ProductName" />
+                </div>
+                <div class="col-md-2">
+                    <input name="dateFrom" class="form-control" type="date" value="@ViewBag.DateFrom" />
+                </div>
+                <div class="col-md-2">
+                    <input name="dateTo" class="form-control" type="date" value="@ViewBag.DateTo" />
+                </div>
+                <div class="col-md-2">
+                    <select name="transactionType" class="form-select">
+                        <option value="">Tất cả</option>
+                        <option value="1" selected="@(ViewBag.TransactionType == ProductTransactionType.ProduceProduct)">Sản xuất</option>
+                        <option value="2" selected="@(ViewBag.TransactionType == ProductTransactionType.SellProduct)">Bán hàng</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-outline-primary me-2">
+                        <i class="fas fa-search me-1"></i>Tìm kiếm
+                    </button>
+                    <a asp-action="ProductTransactions" class="btn btn-outline-secondary">
+                        <i class="fas fa-refresh me-1"></i>Làm mới
+                    </a>
+                </div>
+            </div>
+        </form>
+
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Sản phẩm</th>
+                        <th>Loại giao dịch</th>
+                        <th>Số lượng trước</th>
+                        <th>Số lượng sau</th>
+                        <th>Giá đơn vị</th>
+                        <th>Ngày giao dịch</th>
+                        <th>Người thực hiện</th>
+                        <th>Ghi chú</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.ProductTransactionId</td>
+                            <td>@item.Product?.ProductName</td>
+                            <td>
+                                @if (item.ActivityType == ProductTransactionType.ProduceProduct)
+                                {
+                                    <span class="badge bg-success">Sản xuất</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Bán hàng</span>
+                                }
+                            </td>
+                            <td>@item.QuantityBefore</td>
+                            <td>@item.QuantityAfter</td>
+                            <td>$@(item.UnitPrice?.ToString("N0") ?? "N/A")</td>
+                            <td>@item.TransactionDate.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>@item.DoneBy</td>
+                            <td>
+                                @if (!string.IsNullOrEmpty(item.ProductionNumber))
+                                {
+                                    <span class="badge bg-warning">SX: @item.ProductionNumber</span>
+                                }
+                                @if (!string.IsNullOrEmpty(item.SalesOrderNumber))
+                                {
+                                    <span class="badge bg-info">SO: @item.SalesOrderNumber</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

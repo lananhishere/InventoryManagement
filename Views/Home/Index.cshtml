@@ -1,0 +1,79 @@
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="jumbotron bg-primary text-white p-5 rounded mb-4">
+                <h1 class="display-4">Hệ thống Quản lý Kho hàng</h1>
+                <p class="lead">Quản lý inventory, sản phẩm và giao dịch một cách hiệu quả</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-boxes" style="font-size: 3rem; color: #007bff;"></i>
+                    <h5 class="card-title mt-3">Quản lý Kho hàng</h5>
+                    <p class="card-text">Thêm, sửa, xem danh sách các loại vật liệu trong kho</p>
+                    <a asp-controller="Inventory" asp-action="Index" class="btn btn-primary">Xem Kho hàng</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-cogs" style="font-size: 3rem; color: #28a745;"></i>
+                    <h5 class="card-title mt-3">Quản lý Sản phẩm</h5>
+                    <p class="card-text">Tạo và quản lý các sản phẩm từ vật liệu có sẵn</p>
+                    <a asp-controller="Product" asp-action="Index" class="btn btn-success">Xem Sản phẩm</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-chart-line" style="font-size: 3rem; color: #ffc107;"></i>
+                    <h5 class="card-title mt-3">Báo cáo & Giao dịch</h5>
+                    <p class="card-text">Theo dõi lịch sử mua, sản xuất và bán hàng</p>
+                    <a asp-controller="Transaction" asp-action="Index" class="btn btn-warning">Xem Báo cáo</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Tính năng chính</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success"></i> Quản lý kho hàng (Inventory Management)</li>
+                                <li><i class="fas fa-check text-success"></i> Quản lý sản phẩm (Product Management)</li>
+                                <li><i class="fas fa-check text-success"></i> Mua vật liệu (Purchase Inventory)</li>
+                                <li><i class="fas fa-check text-success"></i> Sản xuất sản phẩm (Produce Product)</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success"></i> Bán sản phẩm (Sell Product)</li>
+                                <li><i class="fas fa-check text-success"></i> Báo cáo giao dịch (Transaction Reports)</li>
+                                <li><i class="fas fa-check text-success"></i> Xác thực người dùng (User Authentication)</li>
+                                <li><i class="fas fa-check text-success"></i> Tính giá thành sản phẩm (Cost of Production)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

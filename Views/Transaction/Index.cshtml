@@ -1,0 +1,66 @@
+@{
+    ViewData["Title"] = "Giao dịch";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2><i class="fas fa-exchange-alt me-2"></i>Quản lý Giao dịch</h2>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-shopping-cart" style="font-size: 3rem; color: #007bff;"></i>
+                <h5 class="card-title mt-3">Mua Nguyên vật liệu</h5>
+                <p class="card-text">Thêm nguyên vật liệu vào kho</p>
+                <a asp-action="PurchaseInventory" class="btn btn-primary">Mua hàng</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-industry" style="font-size: 3rem; color: #28a745;"></i>
+                <h5 class="card-title mt-3">Sản xuất Sản phẩm</h5>
+                <p class="card-text">Tạo sản phẩm từ nguyên vật liệu</p>
+                <a asp-action="ProduceProduct" class="btn btn-success">Sản xuất</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-cash-register" style="font-size: 3rem; color: #ffc107;"></i>
+                <h5 class="card-title mt-3">Bán Sản phẩm</h5>
+                <p class="card-text">Bán sản phẩm cho khách hàng</p>
+                <a asp-action="SellProduct" class="btn btn-warning">Bán hàng</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="fas fa-chart-line" style="font-size: 2rem; color: #6c757d;"></i>
+                <h5 class="card-title mt-2">Lịch sử Kho hàng</h5>
+                <p class="card-text">Xem lịch sử giao dịch kho hàng</p>
+                <a asp-action="InventoryTransactions" class="btn btn-outline-primary">Xem lịch sử</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="fas fa-chart-bar" style="font-size: 2rem; color: #6c757d;"></i>
+                <h5 class="card-title mt-2">Lịch sử Sản phẩm</h5>
+                <p class="card-text">Xem lịch sử giao dịch sản phẩm</p>
+                <a asp-action="ProductTransactions" class="btn btn-outline-primary">Xem lịch sử</a>
+            </div>
+        </div>
+    </div>
+</div>
